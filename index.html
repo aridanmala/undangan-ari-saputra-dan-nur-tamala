@@ -454,12 +454,11 @@ section:nth-of-type(5) .event .event-zone{font-size:12px !important}
 
 /* Final credit */
 .made-by{
-  margin:18px 0 0;
+  margin:26px 0 0;color:#f5d08a;
   font-family:"Cormorant Garamond","Times New Roman",serif;
   font-size:10px;
   letter-spacing:2px;
-  text-transform:lowercase;
-  opacity:.72;
+  opacity:.8;
 }
 
 
@@ -742,6 +741,10 @@ section:nth-of-type(3) .title{font-size:30px !important}
 .denah-zoom img{display:block;width:auto;height:92vh;max-width:none;margin:4vh auto;background:#FBF6EE;border-radius:6px}
 @media(orientation:portrait){.denah-zoom img{height:auto;width:180vw;margin:30vh 4vw}}
 .denah-close{position:fixed;top:12px;right:16px;z-index:10051;font:400 34px/1 Arial,sans-serif;color:#fff;cursor:pointer;text-shadow:0 1px 4px #000}
+
+/* ===== ANGKA SEJAJAR DENGAN HURUF ===== */
+body,body *{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.count .num,.modalbox .uid-number,.modalbox .account-number{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
 </style>
 </head>
 
@@ -847,7 +850,7 @@ section:nth-of-type(3) .title{font-size:30px !important}
 <div class="wish-list-wrap"><div class="wish-list" id="wishList"></div></div>
 </div></section>
 
-<footer class="footer"><h2>Ari Saputra<br>&<br>Nurtamala, S.Akun</h2><p><span data-i18n="footerThanks">Terima kasih telah menjadi bagian dari cerita kami.</span></p></footer>
+<footer class="footer"><h2>Ari Saputra<br>&<br>Nurtamala, S.Akun</h2><p><span data-i18n="footerThanks">Terima kasih telah menjadi bagian dari cerita kami.</span></p><div class="made-by">© 2026 <strong>TMWT</strong></div></footer>
 
 
 <div class="denah-zoom" id="denahZoom" onclick="closeDenah()"><span class="denah-close">×</span><img src="denah.svg" alt="Denah Lokasi"></div>
@@ -1176,7 +1179,7 @@ const translations = {
     rsvpText:"Silakan konfirmasi melalui WhatsApp.",
     confirmWhatsApp:"Konfirmasi via WhatsApp",
     shareInvitation:"Bagikan Undangan",
-    footerThanks:"Terima kasih telah menjadi bagian dari cerita kami.",
+    footerThanks:"Terima kasih telah menjadi bagian dari cerita kami.", madeBy:"Undangan dibuat oleh",
     modalGift:"Kirim Hadiah",
     modalText:"Silakan gunakan aplikasi perbankan atau e-wallet pilihan Anda.",
     bank:"Bank BCA",
@@ -1241,7 +1244,7 @@ const translations = {
     rsvpText:"Please confirm your attendance via WhatsApp.",
     confirmWhatsApp:"Confirm via WhatsApp",
     shareInvitation:"Share Invitation",
-    footerThanks:"Thank you for being part of our story.",
+    footerThanks:"Thank you for being part of our story.", madeBy:"Invitation made by",
     modalGift:"Send a Gift",
     modalText:"Please use your preferred banking application or e-wallet.",
     bank:"BCA Bank",
@@ -1306,7 +1309,7 @@ const translations = {
     rsvpText:"Пожалуйста, подтвердите своё присутствие через WhatsApp.",
     confirmWhatsApp:"Подтвердить через WhatsApp",
     shareInvitation:"Поделиться приглашением",
-    footerThanks:"Спасибо, что стали частью нашей истории.",
+    footerThanks:"Спасибо, что стали частью нашей истории.", madeBy:"Приглашение создано",
     modalGift:"Подарок",
     modalText:"Пожалуйста, используйте удобное для вас банковское приложение или электронный кошелёк.",
     bank:"Банк BCA",

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1000" viewBox="0 0 1700 1000" font-family="Poppins, Montserrat, Arial, Helvetica, sans-serif">
+<defs>
+<g id="arrow"><path d="M-16 0 H14 M2 -11 L15 0 L2 11" fill="none" stroke="#8B6F4E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mosque" fill="#5A4636">
+<rect x="-55" y="-10" width="110" height="60"/>
+<path d="M-38 -10 Q0 -80 38 -10 Z"/>
+<rect x="-2" y="-95" width="4" height="22"/><circle cx="0" cy="-98" r="5" fill="#C9A15B"/>
+<rect x="-70" y="-60" width="12" height="110"/><path d="M-72 -60 L-64 -80 L-56 -60Z"/>
+<rect x="58" y="-60" width="12" height="110"/><path d="M56 -60 L64 -80 L72 -60Z"/>
+<path d="M-15 50 V20 Q0 0 15 20 V50Z" fill="#FBF6EE"/>
+<path d="M-42 50 V28 Q-34 16 -26 28 V50Z" fill="#FBF6EE"/>
+<path d="M26 50 V28 Q34 16 42 28 V50Z" fill="#FBF6EE"/>
+</g>
+<g id="building" fill="#5A4636">
+<rect x="-55" y="-20" width="110" height="70"/>
+<path d="M-62 -20 L0 -55 L62 -20Z"/>
+<rect x="-2" y="-85" width="4" height="32"/><path d="M2 -85 L22 -78 L2 -71Z" fill="#C0392B"/>
+<g fill="#FBF6EE"><rect x="-45" y="-8" width="14" height="18"/><rect x="-22" y="-8" width="14" height="18"/><rect x="8" y="-8" width="14" height="18"/><rect x="31" y="-8" width="14" height="18"/>
+<rect x="-45" y="20" width="14" height="18"/><rect x="31" y="20" width="14" height="18"/><rect x="-10" y="18" width="20" height="32"/></g>
+</g>
+<g id="hospital" fill="#5A4636">
+<rect x="-60" y="-30" width="120" height="80"/>
+<rect x="-35" y="-62" width="70" height="34"/>
+<rect x="-6" y="-58" width="12" height="26" fill="#C0392B"/><rect x="-13" y="-51" width="26" height="12" fill="#C0392B"/>
+<g fill="#FBF6EE"><rect x="-48" y="-18" width="14" height="16"/><rect x="-25" y="-18" width="14" height="16"/><rect x="11" y="-18" width="14" height="16"/><rect x="34" y="-18" width="14" height="16"/>
+<rect x="-48" y="10" width="14" height="16"/><rect x="34" y="10" width="14" height="16"/><rect x="-12" y="14" width="24" height="36"/></g>
+</g>
+<g id="house">
+<path d="M-62 -5 L0 -58 L62 -5Z" fill="#B5452F"/>
+<rect x="-48" y="-5" width="96" height="55" fill="#5A4636"/>
+<g fill="#FBF6EE"><rect x="-36" y="8" width="18" height="18"/><rect x="18" y="8" width="18" height="18"/><rect x="-10" y="18" width="20" height="32"/></g>
+</g>
+</defs>
+
+<rect width="1700" height="1000" fill="#FBF6EE"/>
+<rect x="22" y="22" width="1656" height="956" rx="18" fill="none" stroke="#C9A15B" stroke-width="3"/>
+<rect x="34" y="34" width="1632" height="932" rx="12" fill="none" stroke="#C9A15B" stroke-width="1"/>
+
+<text x="850" y="82" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-style="italic" fill="#5A4636">Denah Lokasi</text>
+<path d="M700 102 H820 M880 102 H1000" stroke="#C9A15B" stroke-width="2"/>
+<circle cx="850" cy="102" r="6" fill="#C9A15B"/>
+
+<g stroke="#8B6F4E" stroke-width="88" fill="none">
+<path d="M60 320 H430"/><path d="M430 210 V880"/><path d="M430 580 H1530"/><path d="M1530 210 V880"/>
+</g>
+<g stroke="#EFE4D2" stroke-width="80" fill="none">
+<path d="M64 320 H430"/><path d="M430 214 V876"/><path d="M430 580 H1530"/><path d="M1530 214 V876"/>
+</g>
+
+<g font-size="22" fill="#5A4636">
+<text x="86" y="328">Jl. Kelapapati Darat</text>
+<text x="960" y="588" text-anchor="middle" font-weight="bold">Jalan KHA. Abd. Rasyid</text>
+<text transform="translate(437 768) rotate(-90)" text-anchor="middle" font-size="18">Jalan H.R. Soebrantas</text>
+<text transform="translate(1538 370) rotate(-90)" text-anchor="middle">Jalan H. Usman</text>
+<text transform="translate(1538 790) rotate(-90)" text-anchor="middle">Jalan Baru</text>
+</g>
+
+<use href="#arrow" transform="translate(430 262) rotate(90)"/>
+<use href="#arrow" transform="translate(430 470) rotate(90)"/>
+<use href="#arrow" transform="translate(430 632) rotate(-90)"/>
+<use href="#arrow" transform="translate(540 580)"/>
+<use href="#arrow" transform="translate(720 580)"/>
+<use href="#arrow" transform="translate(1200 580)"/>
+<use href="#arrow" transform="translate(1370 580)"/>
+<use href="#arrow" transform="translate(1475 580) rotate(180)"/>
+<use href="#arrow" transform="translate(1530 660) rotate(-90)"/>
+
+<g font-size="15" font-weight="bold" fill="#5A4636" text-anchor="middle">
+<use href="#hospital" transform="translate(140 205)"/>
+<text x="140" y="112">RSUD BENGKALIS</text>
+<text x="140" y="132" font-size="13" font-weight="normal">(Gerbang Belakang)</text>
+
+<use href="#building" transform="translate(310 212) scale(0.9)"/>
+<text x="310" y="112">KUA BENGKALIS</text>
+
+<use href="#mosque" transform="translate(230 470)"/>
+<text x="230" y="555">MASJID AL-RAHMAN</text>
+
+<use href="#building" transform="translate(570 470)"/>
+<text x="570" y="360">GEDUNG SEKOLAH</text>
+
+<use href="#mosque" transform="translate(1170 470)"/>
+<text x="1170" y="360">MASJID SABILILLAH</text>
+
+<use href="#mosque" transform="translate(1380 470)"/>
+<text x="1380" y="360">MUSHALA SABILIL HUDA</text>
+
+<use href="#building" transform="translate(990 740)"/>
+<text x="990" y="830">KANTOR DESA PEDEKIK</text>
+
+<use href="#building" transform="translate(1200 740)"/>
+<text x="1200" y="830">SDN 13 BENGKALIS</text>
+
+<use href="#house" transform="translate(1390 755)"/>
+<text x="1390" y="840" fill="#B5452F">KEDIAMAN</text>
+</g>
+
+<path d="M1335 640 h110 v38 h-45 l-10 16 l-10 -16 h-45z" fill="#B5452F"/>
+<text x="1390" y="666" text-anchor="middle" font-size="18" font-weight="bold" fill="#FFFFFF" letter-spacing="1">LOKASI</text>
+
+<g transform="translate(110 860)">
+<circle r="34" fill="none" stroke="#C9A15B" stroke-width="2"/>
+<path d="M0 -24 L8 0 L0 -6 L-8 0Z" fill="#B5452F"/>
+<path d="M0 24 L8 0 L0 6 L-8 0Z" fill="#8B6F4E"/>
+<text y="-38" text-anchor="middle" font-size="16" font-weight="bold" fill="#5A4636">U</text>
+</g>
+</svg>

@@ -723,6 +723,25 @@ section:nth-of-type(3) .title{font-size:30px !important}
 .wish-ornament{margin:58px 0 0 !important}
 .wish-list-wrap{margin-top:46px !important}
 .wish-status:empty{display:none}
+
+/* ===== DENAH LOKASI ===== */
+.denah-wrap{position:relative;margin:70px 30px 64px;padding:34px 18px 30px;border-radius:4px;
+  background:linear-gradient(160deg,rgba(24,16,10,.9),rgba(10,7,5,.93));box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.denah-wrap::after{content:"";position:absolute;z-index:2;pointer-events:none;
+  inset:-46px -45px -49px -46px;border-style:solid;border-color:transparent;
+  border-width:98px 100px 117px 101px;
+  border-image:url("bingkai-batik.png") 265 272 319 276 / 98px 100px 117px 101px round}
+.denah-wrap>*{position:relative;z-index:3}
+.denah-title{font:600 21px "Cormorant Garamond","Times New Roman",serif;letter-spacing:3px;text-transform:uppercase;color:#f7e5bf}
+.denah-img{display:block;width:100%;height:auto;margin:16px auto 10px;border-radius:8px;cursor:zoom-in;
+  border:1px solid rgba(229,197,143,.5);box-shadow:0 6px 18px rgba(0,0,0,.4);background:#FBF6EE}
+.denah-hint{font:600 13px "Cormorant Garamond",serif;letter-spacing:1px;color:#f5d08a;opacity:.85}
+.denah-zoom{display:none;position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.9);
+  overflow:auto;-webkit-overflow-scrolling:touch;cursor:zoom-out}
+.denah-zoom.open{display:block}
+.denah-zoom img{display:block;width:auto;height:92vh;max-width:none;margin:4vh auto;background:#FBF6EE;border-radius:6px}
+@media(orientation:portrait){.denah-zoom img{height:auto;width:180vw;margin:30vh 4vw}}
+.denah-close{position:fixed;top:12px;right:16px;z-index:10051;font:400 34px/1 Arial,sans-serif;color:#fff;cursor:pointer;text-shadow:0 1px 4px #000}
 </style>
 </head>
 
@@ -794,6 +813,11 @@ section:nth-of-type(3) .title{font-size:30px !important}
 <div class="event"><div class="event-date"><span class="event-day" data-i18n="akadDay">Jumat</span><span data-i18n="akadDate">18 Desember 2026</span></div><h3 data-i18n="akad">Akad Nikah</h3><p><span data-i18n="akadTime">14:00 WIB — Selesai</span><br>Jl. Kha. Rasyid, Desa Pedekik</p></div>
 <div class="event"><div class="event-date"><span class="event-day" data-i18n="receptionDay">Sabtu</span><span data-i18n="receptionDate">19 Desember 2026</span></div><h3 data-i18n="reception">Resepsi</h3><p><span data-i18n="receptionTime">10:30 WIB — Selesai</span><br><span data-i18n="brideResidence">Kediaman Mempelai Wanita</span><br>Jl. Kha. Rasyid, Desa Pedekik</p></div>
 </div>
+<div class="denah-wrap">
+  <div class="denah-title" data-i18n="denahTitle">Denah Lokasi</div>
+  <img class="denah-img" src="denah.svg" alt="Denah Lokasi" loading="lazy" decoding="async" onclick="openDenah()">
+  <div class="denah-hint" data-i18n="denahHint">Ketuk denah untuk memperbesar</div>
+</div>
 <a class="btn" target="_blank" href="https://www.google.com/maps/place/Jl.+Kha+Rasyid,+Pedekik,+Kec.+Bengkalis,+Kabupaten+Bengkalis,+Riau+28711/@1.5082643,102.093172,3a,75y,225.59h,71.98t/data=!3m7!1e1!3m5!1s0yjSI-8V1CYGTxDrUBP59w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D18.015253509591346%26panoid%3D0yjSI-8V1CYGTxDrUBP59w%26yaw%3D225.58639767247223!7i16384!8i8192!4m15!1m8!3m7!1s0x31d1600ce5908d63:0x47498e96cdd6ccc8!2sJl.+Kha+Rasyid,+Pedekik,+Kec.+Bengkalis,+Kabupaten+Bengkalis,+Riau+28711!3b1!8m2!3d1.5015264!4d102.0930662!16s%2Fg%2F11bzs281w8!3m5!1s0x31d1600ce5908d63:0x47498e96cdd6ccc8!8m2!3d1.5015264!4d102.0930662!16s%2Fg%2F11bzs281w8!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDgyNi4wIKXMDSoASAFQAw%3D%3D"><span data-i18n="viewLocation">Lihat Lokasi</span></a>
 </div></section>
 
@@ -825,6 +849,8 @@ section:nth-of-type(3) .title{font-size:30px !important}
 
 <footer class="footer"><h2>Ari Saputra<br>&<br>Nurtamala, S.Akun</h2><p><span data-i18n="footerThanks">Terima kasih telah menjadi bagian dari cerita kami.</span></p></footer>
 
+
+<div class="denah-zoom" id="denahZoom" onclick="closeDenah()"><span class="denah-close">×</span><img src="denah.svg" alt="Denah Lokasi"></div>
 
 <div class="modal" id="gift">
   <div class="modalbox">
@@ -1142,7 +1168,7 @@ const translations = {
     reception:"Resepsi",
     receptionTime:"<span class=\"event-time\">10:30</span> <span class=\"event-zone\">WIB</span> — Selesai",
     brideResidence:"Kediaman Mempelai Wanita",
-    viewLocation:"Lihat Lokasi",
+    viewLocation:"Lihat Lokasi", denahTitle:"Denah Lokasi", denahHint:"Ketuk denah untuk memperbesar",
     giftTitle:"Berikan Tanda Kasih",
     openGift:"Kirim Hadiah",
     rsvpTitle:"Konfirmasi Kehadiran",
@@ -1207,7 +1233,7 @@ const translations = {
     reception:"Reception",
     receptionTime:"<span class=\"event-time\">10:30</span> <span class=\"event-zone\">WIB</span> — Until Finished",
     brideResidence:"Bride's Residence",
-    viewLocation:"View Location",
+    viewLocation:"View Location", denahTitle:"Location Map", denahHint:"Tap the map to enlarge",
     giftTitle:"Send a Gift",
     openGift:"Open Gift",
     rsvpTitle:"RSVP",
@@ -1272,7 +1298,7 @@ const translations = {
     reception:"Приём",
     receptionTime:"<span class=\"event-time\">10:30</span> <span class=\"event-zone\">WIB</span> — До окончания",
     brideResidence:"Дом невесты",
-    viewLocation:"Посмотреть место",
+    viewLocation:"Посмотреть место", denahTitle:"Схема проезда", denahHint:"Нажмите на схему, чтобы увеличить",
     giftTitle:"Подарок",
     openGift:"Открыть подарок",
     rsvpTitle:"Подтверждение присутствия",
@@ -1521,6 +1547,10 @@ async function sendWish(event){
   loadWishes();
   setInterval(renderWishes, 60000);
 })();
+
+function openDenah(){const z=document.getElementById("denahZoom");if(z){z.classList.add("open");document.body.style.overflow="hidden";}}
+function closeDenah(){const z=document.getElementById("denahZoom");if(z){z.classList.remove("open");document.body.style.overflow="";}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDenah();});
 
 setLanguage('id');
 </script>

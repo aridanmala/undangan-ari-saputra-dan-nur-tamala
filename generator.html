@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Generator Link Undangan — Ari & Nur</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1efe8;color:#1f1e1c;font:15px/1.5 "Inter","Segoe UI",Arial,sans-serif;font-variant-numeric:lining-nums}
+.wrap{max-width:620px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:22px;font-weight:600;margin:0}
+.sub{color:#6b6a65;margin:2px 0 20px;font-size:14px}
+.card{background:#fff;border:1px solid #e3e1da;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 4px}
+.hint{font-size:13px;color:#6b6a65;margin:0 0 10px}
+textarea,input{width:100%;background:#fff;color:#1f1e1c;border:1px solid #d6d4cc;border-radius:8px;padding:10px 12px;font:14px inherit;font-family:inherit;outline:none}
+textarea:focus,input:focus{border-color:#888780;box-shadow:0 0 0 3px rgba(136,135,128,.15)}
+textarea{resize:vertical}
+#names{min-height:120px}
+#tpl{min-height:140px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-radius:8px;border:1px solid #cfcdc5;padding:8px 14px;font:500 14px inherit;font-family:inherit;color:#1f1e1c;background:#fff;transition:.15s}
+button:hover{background:#f5f4ef}
+button:active{transform:scale(.98)}
+button.primary{background:#1f1e1c;color:#fff;border-color:#1f1e1c}
+button.primary:hover{background:#3c3b38}
+button.wa{color:#1d7a3e}
+button.sm{padding:7px 12px;font-size:13px}
+button svg{width:15px;height:15px}
+.stat{color:#6b6a65;font-size:13px;margin:0 0 6px}
+.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #ebe9e3}
+.item:first-child{border-top:0}
+.info{flex:1;min-width:0}
+.nm{font-weight:600}
+.ph{font-size:12px;color:#1d7a3e}
+.lk{font-size:12px;color:#8a8983;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item.sent .nm::after{content:" ✓";color:#1d7a3e}
+.item.sent{opacity:.7}
+.acts{display:flex;gap:8px;flex:0 0 auto}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f1e1c;color:#fff;font-weight:500;padding:9px 16px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;font-size:14px}
+.toast.show{opacity:1}
+.empty{color:#8a8983;text-align:center;padding:14px;font-size:14px}
+.foot{text-align:center;color:#a3a29c;font-size:12px;margin-top:24px}
+@media(max-width:480px){.lk{max-width:150px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Generator Link Undangan</h1>
+  <p class="sub">Ari Saputra &amp; Nurtamala · khusus pengirim</p>
+
+  <div class="card">
+    <label for="names">Daftar tamu</label>
+    <p class="hint">Satu tamu per baris. Bisa tambah nomor WA setelah tanda <b>|</b>, contoh: <code>Pak Budi | 08123456789</code></p>
+    <textarea id="names" placeholder="Pak Budi | 08123456789&#10;Bu Siti dan Keluarga&#10;Rina"></textarea>
+    <div class="row">
+      <button class="primary" onclick="build()">Buat link</button>
+      <button class="ghost" onclick="clearNames()">Kosongkan</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <label for="tpl">Pesan WhatsApp</label>
+    <p class="hint"><b>{nama}</b> diganti nama tamu, <b>{link}</b> diganti link undangan.</p>
+    <textarea id="tpl"></textarea>
+    <div class="row"><button class="ghost sm" onclick="resetTpl()">Kembalikan pesan awal</button></div>
+    <label for="base" style="margin-top:14px">Link undangan</label>
+    <input id="base">
+  </div>
+
+  <div class="card">
+    <label>Hasil</label>
+    <div class="stat" id="stat"></div>
+    <div class="row" style="margin:0 0 8px"><button class="ghost sm" onclick="copyAll()">Salin semua pesan</button><button class="ghost sm" onclick="resetSent()">Reset tanda terkirim</button></div>
+    <div id="list"><div class="empty">Belum ada tamu. Isi daftar tamu lalu klik "Buat Link".</div></div>
+  </div>
+
+  <div class="foot">© 2026 TMWT</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEF_BASE = "https://aridanmala.github.io/undangan-ari-saputra-dan-nur-tamala/";
+const DEF_TPL = "Assalamu'alaikum Warahmatullahi Wabarakatuh\n\nKepada Yth.\n*{nama}*\n\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami:\n\n*Ari Saputra & Nurtamala, S.Akun*\n\nAkad Nikah: Jumat, 18 Desember 2026\nResepsi: Sabtu, 19 Desember 2026\n\nInfo lengkap undangan:\n{link}\n\nMerupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh\n\nKami yang berbahagia,\nAri & Nur";
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("gen_"+k); return v === null ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("gen_"+k, v); }catch(e){} }
+};
+let items = [];
+let sent = {};
+try{ sent = JSON.parse(store.get("sent","{}")) || {}; }catch(e){ sent = {}; }
+
+$("names").value = store.get("names","");
+$("tpl").value = store.get("tpl", DEF_TPL);
+$("base").value = store.get("base", DEF_BASE);
+["names","tpl","base"].forEach(id => $(id).addEventListener("input", () => { store.set(id, $(id).value); if(id !== "names" && items.length) render(); }));
+
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1600); }
+
+function normPhone(p){
+  let d = (p || "").replace(/\D/g, "");
+  if(!d) return "";
+  if(d.startsWith("0")) d = "62" + d.slice(1);
+  else if(d.startsWith("8")) d = "62" + d;
+  return d;
+}
+function linkFor(name){
+  let base = $("base").value.trim() || DEF_BASE;
+  base = base.split("?")[0];
+  return base + "?to=" + encodeURIComponent(name);
+}
+function msgFor(it){ return $("tpl").value.split("{nama}").join(it.name).split("{link}").join(it.link); }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function build(){
+  const seen = new Set();
+  items = $("names").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
+    const [n, p] = l.split("|");
+    return { name: n.trim(), phone: normPhone(p) };
+  }).filter(it => it.name && !seen.has(it.name.toLowerCase()) && seen.add(it.name.toLowerCase()));
+  if(!items.length){ toast("Isi daftar tamu dulu"); }
+  render();
+}
+
+function render(){
+  items.forEach(it => it.link = linkFor(it.name));
+  const done = items.filter(it => sent[it.name]).length;
+  $("stat").textContent = items.length ? `${items.length} tamu • ${done} sudah dikirim` : "";
+  if(!items.length){ $("list").innerHTML = '<div class="empty">Belum ada tamu. Isi daftar tamu lalu klik "Buat Link".</div>'; return; }
+  $("list").innerHTML = items.map((it, i) => `
+    <div class="item${sent[it.name] ? " sent" : ""}">
+            <div class="info">
+        <div class="nm">${esc(it.name)}</div>
+        ${it.phone ? `<div class="ph">+${it.phone}</div>` : ""}
+        <div class="lk">${esc(it.link)}</div>
+      </div>
+      <div class="acts">
+        <button onclick="copyMsg(${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> Salin</button>
+        <button class="wa" onclick="sendWA(${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg> Kirim WA</button>
+      </div>
+    </div>`).join("");
+}
+
+async function copy(text){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){ const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+}
+function copyLink(i){ copy(items[i].link); toast("Link disalin"); }
+function copyMsg(i){ copy(msgFor(items[i])); toast("Pesan + link disalin"); }
+function copyAll(){
+  if(!items.length) return toast("Belum ada tamu");
+  copy(items.map(it => "— " + it.name + " —\n" + msgFor(it)).join("\n\n\n"));
+  toast("Semua pesan disalin");
+}
+function sendWA(i){
+  const it = items[i];
+  const url = "https://wa.me/" + (it.phone || "") + "?text=" + encodeURIComponent(msgFor(it));
+  window.open(url, "_blank");
+  sent[it.name] = 1; store.set("sent", JSON.stringify(sent)); render();
+}
+function resetSent(){ sent = {}; store.set("sent","{}"); render(); toast("Tanda terkirim direset"); }
+function resetTpl(){ $("tpl").value = DEF_TPL; store.set("tpl", DEF_TPL); render(); toast("Pesan dikembalikan"); }
+function clearNames(){ $("names").value = ""; store.set("names",""); items = []; render(); }
+
+if($("names").value.trim()) build();
+</script>
+</body>
+</html>

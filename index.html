@@ -745,6 +745,26 @@ section:nth-of-type(3) .title{font-size:30px !important}
 /* ===== ANGKA SEJAJAR DENGAN HURUF ===== */
 body,body *{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 .count .num,.modalbox .uid-number,.modalbox .account-number{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+
+/* ===== BERIKAN TANDA KASIH (versi baru) ===== */
+section:nth-of-type(6) .inner{position:relative;max-width:400px;margin:0 auto;padding:34px 22px 38px;border-radius:16px;
+  background:radial-gradient(ellipse at top,rgba(60,32,18,.55),rgba(14,9,6,.78) 70%);
+  border:1px solid rgba(245,208,138,.45);box-shadow:0 12px 32px rgba(0,0,0,.45);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+section:nth-of-type(6) .eyebrow[data-i18n="giftTitle"]{color:#f5d08a !important;font-weight:700;
+  text-shadow:0 2px 4px rgba(0,0,0,1),0 0 10px rgba(0,0,0,.8) !important}
+section:nth-of-type(6) .divider{width:48px;height:2px;margin:14px auto 16px !important;background:#f5d08a !important}
+.gift-intro{max-width:320px !important;margin:0 auto 24px !important;font:italic 600 17px/1.6 "Cormorant Garamond","Times New Roman",serif !important;color:#fff8ea !important}
+.gift .btn{display:inline-flex !important;align-items:center;justify-content:center;gap:10px;
+  width:auto !important;min-width:230px;margin:0 auto !important;padding:15px 34px !important;
+  font-size:18px !important;letter-spacing:2.5px !important;
+  background:linear-gradient(180deg,#a3362a 0%,#7d261d 45%,#4e130d 100%) !important;
+  border:1.5px solid #f5d08a !important;
+  box-shadow:0 8px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,220,170,.35),0 0 0 4px rgba(245,208,138,.12) !important;
+  transition:transform .2s ease,box-shadow .2s ease}
+.gift .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,170,.4),0 0 0 6px rgba(245,208,138,.18) !important}
+.gift .btn:active{transform:scale(.97)}
+.gift-icon{font-size:20px;line-height:1;text-shadow:none !important}
 </style>
 </head>
 
@@ -826,7 +846,9 @@ body,body *{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 
 <section class="section"><div class="inner fade">
 <div class="eyebrow" data-i18n="giftTitle">Berikan Tanda Kasih</div>
-<div class="gift"><button class="btn" onclick="openGift()"><span data-i18n="openGift">Kirim Hadiah</span></button></div>
+<div class="divider"></div>
+<p class="sub gift-intro"><span data-i18n="giftIntro">Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih, dapat melalui:</span></p>
+<div class="gift"><button class="btn" onclick="openGift()"><span class="gift-icon">🎁</span><span data-i18n="openGift">Kirim Hadiah</span></button></div>
 </div></section>
 
 <section class="section"><div class="inner fade">
@@ -1174,6 +1196,7 @@ const translations = {
     viewLocation:"Lihat Lokasi", denahTitle:"Denah Lokasi", denahHint:"Ketuk denah untuk memperbesar",
     giftTitle:"Berikan Tanda Kasih",
     openGift:"Kirim Hadiah",
+    giftIntro:"Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih, dapat melalui:",
     rsvpTitle:"Konfirmasi Kehadiran",
     willAttend:"Akankah Anda Hadir?",
     rsvpText:"Silakan konfirmasi melalui WhatsApp.",
@@ -1238,7 +1261,8 @@ const translations = {
     brideResidence:"Bride's Residence",
     viewLocation:"View Location", denahTitle:"Location Map", denahHint:"Tap the map to enlarge",
     giftTitle:"Send a Gift",
-    openGift:"Open Gift",
+    openGift:"Send a Gift",
+    giftIntro:"Your prayers and blessings are the most precious gift to us. But if you wish to send a token of love, you may do so through:",
     rsvpTitle:"RSVP",
     willAttend:"Will You Attend?",
     rsvpText:"Please confirm your attendance via WhatsApp.",
@@ -1303,7 +1327,8 @@ const translations = {
     brideResidence:"Дом невесты",
     viewLocation:"Посмотреть место", denahTitle:"Схема проезда", denahHint:"Нажмите на схему, чтобы увеличить",
     giftTitle:"Подарок",
-    openGift:"Открыть подарок",
+    openGift:"Отправить подарок",
+    giftIntro:"Ваши молитвы и благословения — самый ценный подарок для нас. Но если вы хотите выразить знак внимания, это можно сделать здесь:",
     rsvpTitle:"Подтверждение присутствия",
     willAttend:"Вы придёте?",
     rsvpText:"Пожалуйста, подтвердите своё присутствие через WhatsApp.",

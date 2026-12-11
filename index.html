@@ -1116,7 +1116,9 @@ const params = new URLSearchParams(window.location.search);
 const guestName = params.get("to");
 
 if (guestName) {
-    document.getElementById("guestName").textContent = guestName;
+    // Koma + spasi = pindah baris (jabatan di atas, nama di bawah)
+    document.getElementById("guestName").innerHTML =
+        guestName.split(/,\s+/).map(x => escapeHtml(x.trim())).filter(Boolean).join("<br>");
 }
 
 function confirmAttendance(event){
